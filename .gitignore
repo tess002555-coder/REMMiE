@@ -1,9 +1,32 @@
+# .NET / WPF build outputs
+**/bin/
+**/obj/
+publish-output/
+*.exe
+*.dll
+*.pdb
+*.user
+*.suo
+.vs/
+
+# Archives & large media
+*.zip
+*.mp4
+
+# Web / Node / Tauri leftovers
 node_modules/
 build/
 dist/
 coverage/
+src-tauri/target/
+
+# Editor / OS
+.vscode/settings.json
 .DS_Store
+Thumbs.db
 *.log
+
+# Environment & secrets
 .env*
 !.env.example
 app-icon.png

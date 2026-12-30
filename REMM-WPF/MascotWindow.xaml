@@ -1,0 +1,139 @@
+<Window x:Class="RemmI.MascotWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="96" Height="96"
+        MinWidth="24" MinHeight="96"
+        Icon="pack://application:,,,/Assets/mascot.png"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ShowActivated="True"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+    <Grid x:Name="MascotSurface"
+          Background="Transparent"
+          ClipToBounds="True"
+          PreviewMouseLeftButtonDown="MascotSurface_PreviewMouseLeftButtonDown"
+          MouseEnter="MascotSurface_MouseEnter"
+          MouseLeave="MascotSurface_MouseLeave">
+        <Grid.ContextMenu>
+            <ContextMenu x:Name="MascotContextMenu">
+                <MenuItem Header="Buka Panel" Click="ContextOpenPanel_Click" />
+                <MenuItem Header="Pengaturan" Click="ContextOpenSettings_Click" />
+                <MenuItem Header="Ganti Mode (Maskot / Bar)" Click="ModeButton_Click" />
+                <Separator />
+                <MenuItem Header="Keluar REMM(!)E" Click="ContextExit_Click" />
+            </ContextMenu>
+        </Grid.ContextMenu>
+        <Image x:Name="MascotImage"
+               Source="pack://application:,,,/Assets/mascot.png"
+               Stretch="Uniform"
+               IsHitTestVisible="False"
+               RenderTransformOrigin="0.5,0.5" />
+        <Border x:Name="BarVisual"
+                Visibility="Collapsed"
+                Margin="4"
+                Background="#E626343E"
+                BorderBrush="#FFEF9FB8"
+                BorderThickness="1"
+                CornerRadius="18"
+                IsHitTestVisible="False">
+            <Grid>
+                <Border x:Name="BarAccentRail"
+                        Width="3" Height="22"
+                        Margin="0,9,0,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Background="#FFEF9FB8"
+                        CornerRadius="3" />
+                <StackPanel HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Margin="0,8,0,13">
+                    <Ellipse x:Name="BarStatusDot"
+                             Width="6" Height="6"
+                             HorizontalAlignment="Center"
+                             Fill="#FFEF9FB8" />
+                    <TextBlock x:Name="BarMonogram"
+                               Margin="0,5,0,3"
+                               Text="R"
+                               Foreground="#FFF3F6F8"
+                               FontSize="15"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center" />
+                    <Border x:Name="BarDivider"
+                            Width="18" Height="1"
+                            Margin="0,2,0,5"
+                            Background="#80EF9FB8" />
+                    <TextBlock Text="REMM"
+                               Foreground="#FFB6C4CB"
+                               FontSize="5"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Button x:Name="ModeButton"
+                Width="24" Height="24"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="0,0,2,2"
+                Padding="0"
+                Background="#D9F7E8EE"
+                BorderBrush="#FFEF9FBA"
+                BorderThickness="1.5"
+                Foreground="#FF3B1B2A"
+                FontSize="12"
+                FontWeight="Bold"
+                Cursor="Hand"
+                Content="↔"
+                ToolTip="Ganti mode maskot"
+                Click="ModeButton_Click">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="BubbleChrome"
+                                CornerRadius="12"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="Black" BlurRadius="8" ShadowDepth="2" Opacity="0.22" />
+                            </Border.Effect>
+                            <Grid>
+                                <Border CornerRadius="11"
+                                        Margin="1,1,1,10"
+                                        Background="#38FFFFFF"
+                                        IsHitTestVisible="False" />
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  RecognizesAccessKey="True" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="BubbleChrome" Property="Opacity" Value="0.96" />
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="1.08" ScaleY="1.08" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+    </Grid>
+</Window>
