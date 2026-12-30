@@ -1,4 +1,4 @@
-name: Build REMM(!)E C# WPF
+name: Build REMMiE C# WPF
 
 on:
   push:
@@ -22,14 +22,14 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Restore
-        run: dotnet restore .\REMM-WPF\REMM-WPF.csproj
+        run: dotnet restore .\REMMiE-WPF\REMMiE-WPF.csproj
 
       - name: Build
-        run: dotnet build .\REMM-WPF\REMM-WPF.csproj -c Release --no-restore
+        run: dotnet build .\REMMiE-WPF\REMMiE-WPF.csproj -c Release --no-restore
 
       - name: Publish self-contained EXE
         run: >-
-          dotnet publish .\REMM-WPF\REMM-WPF.csproj
+          dotnet publish .\REMMiE-WPF\REMMiE-WPF.csproj
           -c Release
           -r win-x64
           --self-contained true
@@ -43,7 +43,7 @@ jobs:
         shell: pwsh
         run: |
           $publish = ".\publish-output"
-          $exe = Join-Path $publish "REMM-E.exe"
+          $exe = Join-Path $publish "REMMiE.exe"
           $required = @(
             $exe,
             (Join-Path $publish "WebUI\index.html"),
@@ -59,9 +59,9 @@ jobs:
         shell: pwsh
         run: |
           $publish = (Resolve-Path ".\publish-output").Path
-          $archive = Join-Path $env:RUNNER_TEMP "REMM-E-win-x64-$env:GITHUB_RUN_NUMBER.zip"
+          $archive = Join-Path $env:RUNNER_TEMP "REMMiE-win-x64-$env:GITHUB_RUN_NUMBER.zip"
           Compress-Archive -Path (Join-Path $publish "*") -DestinationPath $archive -CompressionLevel Optimal -Force
-          Add-Content -Path $env:GITHUB_ENV -Value "REMME_RELEASE_ARCHIVE=$archive"
+          Add-Content -Path $env:GITHUB_ENV -Value "REMMIE_RELEASE_ARCHIVE=$archive"
           Write-Host "Packaged: $archive"
 
       - name: Upload complete app package as GitHub Release asset
@@ -70,4 +70,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "build-$env:GITHUB_RUN_NUMBER"
-          gh release create $tag $env:REMME_RELEASE_ARCHIVE --title "REMM(!)E Build $env:GITHUB_RUN_NUMBER" --notes "Automated C# WPF/WebView2 app package from commit $env:GITHUB_SHA. Extract the ZIP and run REMM-E.exe." --target "$env:GITHUB_SHA"
+          gh release create $tag $env:REMMIE_RELEASE_ARCHIVE --title "REMMiE Build $env:GITHUB_RUN_NUMBER" --notes "Automated C# WPF/WebView2 app package from commit $env:GITHUB_SHA. Extract the ZIP and run REMMiE.exe." --target "$env:GITHUB_SHA"

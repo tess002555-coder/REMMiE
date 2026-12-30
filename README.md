@@ -11,9 +11,9 @@ REMM(!)E adalah aplikasi maskot mengambang dan produktivitas personal untuk Wind
 ## Build & Jalankan dari Source
 
 ```powershell
-dotnet restore .\REMM-WPF\REMM-WPF.csproj
-dotnet build .\REMM-WPF\REMM-WPF.csproj -c Release
-dotnet run --project .\REMM-WPF\REMM-WPF.csproj
+dotnet restore .\REMMiE-WPF\REMMiE-WPF.csproj
+dotnet build .\REMMiE-WPF\REMMiE-WPF.csproj -c Release
+dotnet run --project .\REMMiE-WPF\REMMiE-WPF.csproj
 ```
 
 Untuk sekalian membuat paket EXE single-file secara otomatis saat build, tambahkan `-p:AutoPackage=true`.
@@ -21,14 +21,14 @@ Untuk sekalian membuat paket EXE single-file secara otomatis saat build, tambahk
 ## Publish EXE Self-Contained (x64)
 
 ```powershell
-dotnet publish .\REMM-WPF\REMM-WPF.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o .\publish-output
+dotnet publish .\REMMiE-WPF\REMMiE-WPF.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -p:DebugSymbols=false -o .\publish-output
 ```
 
-Folder `publish-output\` berisi `REMM-E.exe` dan folder `WebUI\`. Biarkan folder `WebUI\` tetap berdampingan dengan `REMM-E.exe`.
+Folder `publish-output\` berisi `REMMiE.exe` dan folder `WebUI\`. Biarkan folder `WebUI\` tetap berdampingan dengan `REMMiE.exe`.
 
 ## Struktur Project
 
-- `REMM-WPF\` — proyek utama C# WPF + WebView2 (`REMM-WPF.csproj`).
+- `REMMiE-WPF\` — proyek utama C# WPF + WebView2 (`REMMiE-WPF.csproj`).
   - `Models\RemmModels.cs` — model tugas, rutinitas, jadwal, dan pengaturan.
   - `Data\RemmDataService.cs` — penyimpanan JSON lokal dan backup/restore.
   - `MascotWindow.xaml(.cs)` — jendela maskot / mode bar mengambang.

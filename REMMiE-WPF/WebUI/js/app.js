@@ -478,14 +478,14 @@
 
   function routineCaption(routine) {
     const monthTitle = routineMonth.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-    return `✨ Pencapaian rutinitasku: ${routine.Title}\nSudah dijalankan ${routineRunCount(routine)} kali, termasuk ${completedEntries(routine).filter(entry => new Date(entry.Date).getFullYear() === routineMonth.getFullYear() && new Date(entry.Date).getMonth() === routineMonth.getMonth()).length} kali pada ${monthTitle}.\n${shareQuote}\n#REMME #Rutinitas`;
+    return `✨ Pencapaian rutinitasku: ${routine.Title}\nSudah dijalankan ${routineRunCount(routine)} kali, termasuk ${completedEntries(routine).filter(entry => new Date(entry.Date).getFullYear() === routineMonth.getFullYear() && new Date(entry.Date).getMonth() === routineMonth.getMonth()).length} kali pada ${monthTitle}.\n${shareQuote}\n#REMMiE #Rutinitas`;
   }
 
   function downloadAchievement(announce = true) {
     const canvas = document.getElementById('share-preview');
     if (!canvas) return;
     const link = document.createElement('a');
-    link.download = 'remme-pencapaian-rutinitas.png';
+    link.download = 'remmie-pencapaian-rutinitas.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
     if (announce) notify('Kartu pencapaian PNG diunduh.', 'success');
@@ -510,7 +510,7 @@
     if (!canvas) return;
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
     if (!blob) { notify('Kartu PNG gagal dibuat.', 'error'); return; }
-    const file = new File([blob], 'remme-pencapaian-rutinitas.png', { type: 'image/png' });
+    const file = new File([blob], 'remmie-pencapaian-rutinitas.png', { type: 'image/png' });
     try {
       if (navigator.canShare?.({ files: [file] }) && navigator.share) {
         await navigator.share({ files: [file], title: `Pencapaian ${routine.Title}`, text: routineCaption(routine) });

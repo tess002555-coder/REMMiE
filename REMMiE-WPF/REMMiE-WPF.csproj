@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <AssemblyName>REMM-E</AssemblyName>
+    <AssemblyName>REMMiE</AssemblyName>
     <Product>REMM(!)E</Product>
     <AssemblyTitle>REMM(!)E</AssemblyTitle>
     <Version>1.0.0</Version>
@@ -39,7 +39,7 @@
   <Target Name="AutoPackageWindowsExecutable"
           AfterTargets="Build"
           Condition="'$(AutoPackage)' == 'true' and '$(IsPublishing)' != 'true' and '$(DesignTimeBuild)' != 'true'">
-    <Message Importance="high" Text="Packaging REMM-E.exe into $(MSBuildProjectDirectory)\..\publish-output" />
+    <Message Importance="high" Text="Packaging REMMiE.exe into $(MSBuildProjectDirectory)\..\publish-output" />
     <Exec Command="dotnet publish &quot;$(MSBuildProjectFullPath)&quot; -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:AutoPackage=false -o &quot;$(MSBuildProjectDirectory)\..\publish-output&quot;" />
   </Target>
 </Project>

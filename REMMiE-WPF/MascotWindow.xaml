@@ -67,7 +67,7 @@
                             Width="18" Height="1"
                             Margin="0,2,0,5"
                             Background="#80EF9FB8" />
-                    <TextBlock Text="REMM"
+                    <TextBlock Text="REMMiE"
                                Foreground="#FFB6C4CB"
                                FontSize="5"
                                FontWeight="Bold"
